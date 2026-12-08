@@ -1,6 +1,6 @@
 {
   "name": "daedalus",
-  "owner": { "name": "Jan Stöffler" },
+  "owner": { "name": "f0xxplayzz" },
   "plugins": [
     { "name": "daedalus", "source": "./", "description": "Lean spec-to-code pipeline for personal projects." }
   ]

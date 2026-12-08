@@ -2,5 +2,5 @@
   "name": "daedalus",
   "description": "Lean build pipeline for personal projects: spec, design, tests first, code, review, manual check. Four agents, three commands, state in plain markdown files.",
   "version": "0.1.0",
-  "author": { "name": "Jan Stöffler" }
+  "author": { "name": "f0xxplayzz" }
 }
