@@ -1,14 +1,13 @@
 #cloud-config
-# Paste into Hetzner "Cloud config" when creating the server. Replace the 3 placeholders.
+# Paste into Hetzner "Cloud config" when creating the server. Replace <YOUR_PUBLIC_SSH_KEY> in a git-ignored copy; no placeholder may remain.
 # Result: non-root user with sudo, key-only SSH, firewall (22/80/443), fail2ban, Docker, auto security updates.
 users:
   - name: deploy
     groups: [sudo, docker]
     shell: /bin/bash
     sudo: ALL=(ALL) NOPASSWD:ALL
-    ssh_authorized_keys:
+    ssh_authorized_keys:   # add the CI-only public key here later
       - <YOUR_PUBLIC_SSH_KEY>
-      - <DEPLOY_CI_PUBLIC_KEY>
 package_update: true
 package_upgrade: true
 packages: [ufw, fail2ban, unattended-upgrades, ca-certificates, curl]
