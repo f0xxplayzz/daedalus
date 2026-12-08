@@ -8,6 +8,7 @@ Lean Claude Code plugin for building personal projects. Derived from a heavier w
 | `/daedalus:new <idea>` | New project: product → stack → scaffold → roadmap (`docs/daedalus/`) |
 | `/daedalus:build <ticket \| T01 \| slug>` | Feature: spec → design → tests first → code → review → manual check → finish |
 | `/daedalus:fix <task>` | Small change or bug, no pipeline |
+| `/daedalus:deploy <service | server>` | Deploy to a Hetzner VPS, see `templates/deploy/` |
 
 ## Pipeline (`build`)
 1. **Spec** (orchestrator): acceptance criteria, size S/M/L. Gate: you.

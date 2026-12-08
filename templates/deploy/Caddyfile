@@ -1,0 +1,8 @@
+{$DOMAIN} {
+	encode zstd gzip
+	# Bearer-token gate in front of every service. Remove only for intentionally public sites.
+	@unauth not header Authorization "Bearer {$MCP_TOKEN}"
+	respond @unauth 401
+
+	reverse_proxy app:8080
+}
