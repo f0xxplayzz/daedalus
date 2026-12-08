@@ -1,0 +1,28 @@
+# App repo workflow: build image -> GHCR -> trigger deploy in the private infra repo.
+# Replace <OWNER>/<INFRA_REPO> (or use a repo variable). Needs secret INFRA_DISPATCH_TOKEN:
+# fine-grained PAT, only the infra repo, permission "Contents: read and write".
+name: build-and-deploy
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read, packages: write }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
+      - uses: docker/build-push-action@v6
+        with:
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository }}:${{ github.sha }}
+            ghcr.io/${{ github.repository }}:latest
+      - name: Trigger deploy
+        env:
+          GH_TOKEN: ${{ secrets.INFRA_DISPATCH_TOKEN }}
+          APP: ${{ github.event.repository.name }}
+        run: |
+          gh api repos/<OWNER>/<INFRA_REPO>/dispatches -f event_type=deploy \
+            -F "client_payload[app]=${APP,,}" -F "client_payload[tag]=${{ github.sha }}"
