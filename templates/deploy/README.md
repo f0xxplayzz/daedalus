@@ -1,6 +1,7 @@
 # Deploy template (single VPS, Docker Compose, Caddy)
 
-1. Create the server with `cloud-init.yml` (see `/daedalus:deploy`).
+0. Personal values (IP, domain, keys) go only into git-ignored copies, never into this template.
+1. Create the server with a filled copy of `cloud-init.yml` (no `<...>` placeholder may remain; delete the optional CI-key line until you have one) (see `/daedalus:deploy`).
 2. Copy `compose.yml` and `Caddyfile` to `/srv/apps/` on the server; create `.env` (DOMAIN, MCP_TOKEN, GH_USER, APP_NAME) and `app.env`, both `chmod 600`.
 3. In the app repo add `Dockerfile` and `.github/workflows/deploy.yml`; set secrets `DEPLOY_HOST`, `DEPLOY_SSH_KEY` (CI-only key), `GHCR_READ_TOKEN` (PAT with `read:packages`).
 4. Push to `main`: builds, pushes to GHCR, restarts the service.

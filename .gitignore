@@ -1,2 +1,10 @@
 node_modules/
 .daedalus/
+
+# Personal / deployment-specific values never go into this public repo
+deploy.local/
+*.filled.*
+*.env
+.env*
+*.pem
+id_*

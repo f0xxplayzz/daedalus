@@ -3,7 +3,7 @@ description: Set up or update deployment of a project to the Hetzner VPS (Docker
 argument-hint: <project/service name, or "server" for first-time server setup>
 ---
 
-Target: `$ARGUMENTS`. Template files are in `${CLAUDE_PLUGIN_ROOT}/templates/deploy/`. Talk to the user in their language.
+Target: `$ARGUMENTS`. This repo is public: templates stay generic (placeholders only). Fill in personal values (IPs, domains, public keys, tokens) only in git-ignored files under `.daedalus/` or `deploy.local/` in the target project, never in tracked files. Template files are in `${CLAUDE_PLUGIN_ROOT}/templates/deploy/`. Talk to the user in their language.
 
 **Server (first time):** walk the user through `templates/deploy/cloud-init.yml`: fill in their public SSH key and a new CI-only key (generate it with `ssh-keygen -t ed25519 -f <tmp>/deploy_ci -N ""`, hand over the private key only as a GitHub secret). Do not touch any server or DNS until the user supplies host/IP and confirms.
 
