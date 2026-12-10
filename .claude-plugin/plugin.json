@@ -1,8 +1,33 @@
 {
   "name": "daedalus",
   "description": "Lean build pipeline for personal projects: backlog, spec, design, tests first, code, review, security, manual check, batch runs and retro-based self-improvement. Four agents, plain markdown state.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": {
     "name": "f0xxplayzz"
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/improve-trigger.cjs\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/push-gate.cjs\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
   }
 }
