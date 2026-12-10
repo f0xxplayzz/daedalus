@@ -16,6 +16,7 @@ Lean Claude Code plugin for building personal projects. Derived from a heavier w
 3. **Tests** (`test-writer`): failing tests per criterion, committed.
 4. **Code** (`coder`): one package at a time until green. Cannot touch tests.
 5. **Review** (`reviewer`): harmonise, check, full suite.
+5b. **Security** (`security`): secrets, injection, authz, dependencies, container and MCP-specific risks. Critical/high findings block.
 6. **Manual check**: you test, you approve.
 7. **Finish**: you choose local merge, PR via `gh`, or keep the branch.
 
