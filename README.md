@@ -40,4 +40,4 @@ claude plugin install daedalus@daedalus
 or for development: `claude --plugin-dir C:\Dev\daedalus`.
 
 ## Differences from the work version
-Removed: MCP state machine, human-gate/write-lock hooks (rules are now prompt-level), Jira/Azure DevOps/Bitbucket, retro/backlog/refiner/analyst/integrator/merger/manual-test agents, worktree-per-package, model-per-tier tables. Token cost per ticket drops mainly because there are 4 short agent prompts instead of 17 long ones and no tool-schema overhead from a 60-tool server.
+Removed: MCP state machine, human-gate/write-lock hooks (rules are now prompt-level), Jira/Azure DevOps/Bitbucket, refiner/analyst/integrator/merger/manual-test agents (retro, backlog and change requests are now lightweight commands, not agents), worktree-per-package, model-per-tier tables. Token cost per ticket drops mainly because there are 4 short agent prompts instead of 17 long ones and no tool-schema overhead from a 60-tool server.
