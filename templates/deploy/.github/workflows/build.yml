@@ -1,14 +1,44 @@
-# App repo workflow: build image -> GHCR -> trigger deploy in the private infra repo.
-# Replace <OWNER>/<INFRA_REPO> (or use a repo variable). Needs secret INFRA_DISPATCH_TOKEN:
-# fine-grained PAT, only the infra repo, permission "Contents: read and write".
+# App repo workflow: test + security gate -> build image -> GHCR -> trigger deploy in the private infra repo.
+# Adapt the TEST step to the stack. Replace <OWNER>/<INFRA_REPO>.
+# Needs secret INFRA_DISPATCH_TOKEN: fine-grained PAT, only the infra repo, "Contents: read and write".
+# Tip: protect main (require PR + these checks) so nothing red reaches the deploy.
 name: build-and-deploy
 on:
+  pull_request:
   push: { branches: [main] }
   workflow_dispatch:
-permissions: { contents: read, packages: write }
+permissions: { contents: read }
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # TEST: replace with the project's commands, e.g.
+      # - uses: actions/setup-node@v4
+      #   with: { node-version: 22, cache: npm }
+      # - run: npm ci && npm test && npm run build
+      - run: echo "No tests configured" && exit 1   # fail until real tests are wired in
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: gitleaks/gitleaks-action@v2
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+      - uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: fs
+          scanners: vuln,secret,misconfig
+          severity: CRITICAL,HIGH
+          exit-code: "1"
+          ignore-unfixed: true
+
+  build:
+    needs: [test, security]
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions: { contents: read, packages: write }
     steps:
       - uses: actions/checkout@v4
       - uses: docker/login-action@v3
